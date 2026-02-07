@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer | Word Count, Readability & More</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>📊 Text Analyzer</h1>
+            <p>Analyze text — word count, readability, frequency, and more</p>
+        </header>
+
+        <main>
+            <!-- Input -->
+            <section class="input-section">
+                <div class="input-header">
+                    <span>✍️ Enter your text</span>
+                    <div class="input-actions">
+                        <button id="pasteBtn" class="small-btn">📋 Paste</button>
+                        <button id="sampleBtn" class="small-btn">📄 Sample</button>
+                        <button id="clearBtn" class="small-btn">🗑️ Clear</button>
+                    </div>
+                </div>
+                <textarea id="textInput" rows="8" placeholder="Type or paste your text here to analyze it..."></textarea>
+            </section>
+
+            <!-- Stats Grid -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-value" id="wordCount">0</div>
+                        <div class="stat-label">Words</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔤</div>
+                        <div class="stat-value" id="charCount">0</div>
+                        <div class="stat-label">Characters</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔡</div>
+                        <div class="stat-value" id="charNoSpace">0</div>
+                        <div class="stat-label">Chars (no spaces)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value" id="sentenceCount">0</div>
+                        <div class="stat-label">Sentences</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📑</div>
+                        <div class="stat-value" id="paragraphCount">0</div>
+                        <div class="stat-label">Paragraphs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-value" id="readTime">0 min</div>
+                        <div class="stat-label">Read Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🗣️</div>
+                        <div class="stat-value" id="speakTime">0 min</div>
+                        <div class="stat-label">Speak Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-value" id="avgWordLen">0</div>
+                        <div class="stat-label">Avg Word Length</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Readability -->
+            <section class="readability-section">
+                <h2>📖 Readability</h2>
+                <div class="readability-grid">
+                    <div class="readability-card">
+                        <div class="readability-score" id="fleschScore">—</div>
+                        <div class="readability-name">Flesch Reading Ease</div>
+                        <div class="readability-bar">
+                            <div class="readability-fill" id="fleschBar"></div>
+                        </div>
+                        <div class="readability-desc" id="fleschDesc">—</div>
+                    </div>
+                    <div class="readability-card">
+                        <div class="readability-score" id="gradeLevel">—</div>
+                        <div class="readability-name">Grade Level</div>
+                        <div class="readability-desc" id="gradeDesc">—</div>
+                    </div>
+                    <div class="readability-card">
+                        <div class="readability-score" id="avgSentLen">—</div>
+                        <div class="readability-name">Avg Sentence Length</div>
+                        <div class="readability-desc">words per sentence</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Word Frequency -->
+            <section class="frequency-section">
+                <h2>📈 Top Words</h2>
+                <div class="frequency-controls">
+                    <label>
+                        <input type="checkbox" id="excludeCommon" checked> Exclude common words
+                    </label>
+                </div>
+                <div id="frequencyList" class="frequency-list"></div>
+            </section>
+
+            <!-- Case Converter -->
+            <section class="tools-section">
+                <h2>🔧 Text Tools</h2>
+                <div class="tools-grid">
+                    <button class="tool-card" data-action="uppercase">🔠 UPPERCASE</button>
+                    <button class="tool-card" data-action="lowercase">🔡 lowercase</button>
+                    <button class="tool-card" data-action="titlecase">📝 Title Case</button>
+                    <button class="tool-card" data-action="sentencecase">📄 Sentence case</button>
+                    <button class="tool-card" data-action="reverse">🔄 Reverse</button>
+                    <button class="tool-card" data-action="removeSpaces">✂️ Remove Extra Spaces</button>
+                    <button class="tool-card" data-action="removeDuplicates">🗑️ Remove Duplicate Lines</button>
+                    <button class="tool-card" data-action="sortLines">🔤 Sort Lines</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
